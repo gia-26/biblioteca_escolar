@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca UTHH</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .catalogo-swiper {
+      padding: 2rem 0;
+    }
+    .catalogo-swiper .swiper-wrapper {
+      align-items: stretch;
+    }
+    .catalogo-swiper .swiper-slide {
+      display: flex;
+      justify-content: center;
+      height: auto;
+      padding: 0.25rem;
+    }
+    .catalogo-swiper .libro {
+      max-width: 320px;
+      width: 100%;
+      margin: 0;
+    }
+    .catalogo-swiper .libro-img {
+      width: 60%;
+      height: auto;
+    }
+    .swiper-button-next, .swiper-button-prev {
+      color: var(--boton-marron);
+    }
+    .swiper-pagination-bullet {
+      background: rgba(59,38,35,0.2);
+    }
+    .swiper-pagination-bullet-active {
+      background: var(--boton-marron);
+    }
+
+    /* Botón simple de texto a voz */
+    .btn-tts {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--boton-marron);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header"></div>
+
+  <section class="hero hero-medium">
+    <h2 class="read-on-hover" data-text="Bienvenido a la Biblioteca">Bienvenido a la Biblioteca</h2>
+    <p class="read-on-hover" data-text="Tu espacio para el conocimiento y la investigación en la Universidad Tecnológica de la Huasteca Hidalguense">Tu espacio para el conocimiento y la investigación en la Universidad Tecnológica de la Huasteca Hidalguense</p>
+  </section>
+
+  <main>
+    <div class="section-header" id="nuevas-adquisiciones">
+      <h2 class="read-on-hover" data-text="Nuevas Adquisiciones">Nuevas Adquisiciones</h2>
+      <p class="read-on-hover" data-text="Descubre los últimos títulos incorporados a nuestra colección universitaria">Descubre los últimos títulos incorporados a nuestra colección universitaria</p>
+    </div>
+
+    <div class="catalogo-swiper swiper mySwiper">
+      <div class="swiper-wrapper" id="catalogoLibs">
+      </div>
+      <div class="swiper-pagination" aria-hidden="false"></div>
+      <div class="swiper-button-prev" aria-label="Anterior"></div>
+      <div class="swiper-button-next" aria-label="Siguiente"></div>
+    </div>
+
+    <div class="read-on-hover quienes-somos" data-text="quienes somos" id="quienes-somos">
+      <h2 class="read-on-hover" data-text="¿Quiénes Somos?">¿Quiénes Somos?</h2>
+      <p class="read-on-hover" id="quienesSomos" data-text=""></p>
+      
+      <h3 class="read-on-hover" data-text="Nuestra Historia">Nuestra Historia</h3>
+      <p class="read-on-hover" id="nuestraHistoria" data-text=""></p>
+      
+      <div class="mision-vision">
+        <div class="mision-vision-card">
+          <h3 class="read-on-hover" data-text="Misión">Misión</h3>
+          <p class="read-on-hover" id="mision" data-text=""></p>
+        </div>
+        
+        <div class="mision-vision-card">
+          <h3 class="read-on-hover" data-text="Visión">Visión</h3>
+          <p class="read-on-hover" id="vision" data-text=""></p>
+        </div>
+        
+        <div class="mision-vision-card">
+          <h3 class="read-on-hover" data-text="Objetivo">Objetivo</h3>
+          <p class="read-on-hover" id="objetivo" data-text=""></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="directorio" id="directorio">
+      <div class="section-header">
+        <h2 class="read-on-hover" data-text="Directorio">Directorio</h2>
+      </div>
+      <div class="directorio-grid" id="personalContainer"></div>
+    </div>
+  </main>
+  
+  <button class="btn-tts" id="btnTTS">🔊</button>
+  <div id="footer"></div>
+  
+  <script src="main.js"></script>
+  <script src="inicio.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script>
+    // Variable simple para controlar
+    let ttsActivo = false;
+
+    // Función simple de lectura
+    function speakText(text) {
+        if (!ttsActivo) return;
+        if (!window.speechSynthesis) return;
+        
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-ES';
+        window.speechSynthesis.speak(utter);
+    }
+
+    // Control del botón
+    document.getElementById('btnTTS').addEventListener('click', function() {
+        ttsActivo = !ttsActivo;
+        this.textContent = ttsActivo ? '🔇' : '🔊';
+    });
+
+    // Eventos simples para los textos
+    document.querySelectorAll('.read-on-hover').forEach(el => {
+        el.addEventListener('mouseover', () => {
+            const txt = el.getAttribute('data-text') || el.innerText;
+            speakText(txt);
+        });
+        
+        el.addEventListener('mouseout', () => {
+            window.speechSynthesis.cancel();
+        });
+    });
+    </script>
+</body>
+</html>
